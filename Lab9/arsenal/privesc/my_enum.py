@@ -48,7 +48,7 @@ print()
 GTFO = {"find", "vim.basic", "vim", "nmap", "cp", "bash",
         "less", "awk", "python3", "perl"}
 
-
+#A3
 def suid_constatari(cale):
     cai = citeste_linii(cale)
     cai = {c.split("/")[-1] for c in cai}
@@ -69,3 +69,46 @@ suid = suid_constatari("start/suid.txt")
 mari = [c for c in suid if c["risc"] == "mare"]
 print(len(suid), "SUID,", len(mari), "cu risc mare")
 print(sorted(c["nume"] for c in mari))
+print()
+
+#A4
+print("---A4---")
+def sudo_constatari(cale):
+    out = []
+    for ln in citeste_linii(cale):
+        user, drept = ln.split(" : ", 1)  # despachetare in tuplu
+        # TODO: adauga {"user": user.strip(), "drept": drept.strip(),
+        #   "risc": "mare" daca "NOPASSWD" in drept, altfel "normal"}
+        sudo_dict = {}
+        sudo_dict["user"] = user.strip()
+        sudo_dict["drept"] = drept.strip()
+        if "NOPASSWD" in sudo_dict["drept"]:
+            sudo_dict["risc"] = "mare"
+        else:
+            sudo_dict["risc"] = "normal"
+        out.append(sudo_dict)
+    return out
+
+
+def cron_constatari(cale):
+    # TODO: campuri = ln.split(); user = campuri[5];
+    #   comanda = " ".join(campuri[6:]); dict cu user si comanda
+    out = []
+    for ln in citeste_linii(cale):
+        campuri = ln.split()
+        user = campuri[5]
+        comanda = "".join(campuri[6:])
+        cron_dict = {}
+        cron_dict["user"] = user
+        cron_dict["comanda"] = comanda
+        out.append(cron_dict)
+    return out
+
+
+def enumereaza(d):
+    return {
+        "suid": suid_constatari(os.path.join(d, "suid.txt")),
+        "sudo": sudo_constatari(os.path.join(d, "sudo.txt")),
+        "cron": cron_constatari(os.path.join(d, "crontab.txt")),
+    }
+print(enumereaza("start"))
