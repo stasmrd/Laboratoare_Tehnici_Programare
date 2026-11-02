@@ -26,7 +26,7 @@ Codul este organizat pe foldere, în funcție de numărul laboratorului:
 
 ```text
 📦 laboratoare-[materie]
- ┣ 📂 LAB1 - Introducere, setup mediu
+ ┣ 📂 LAB1 - [Introducere, setup mediu]
  ┣ 📂 LAB2 - [Tema laboratorului 2]
  ┣ 📂 LAB3 - [Tema laboratorului 3]
  ┣ 📂 LAB4 - [Tema laboratorului 4]
