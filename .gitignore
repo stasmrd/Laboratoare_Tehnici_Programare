@@ -1,0 +1,23 @@
+# Foldere specifice PyCharm
+.idea/
+*.iml
+
+# Medii virtuale (venv)
+venv/
+env/
+.venv/
+ENV/
+
+# Fișiere Python compilate
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Fișiere de configurare locală
+.env
+*.log
+
+# Foldere de build/distribuție
+build/
+dist/
+*.egg-info/
