@@ -1,6 +1,6 @@
 # | Laborator_9 | SI-261 | Mardari Stanislav |
 
-import argparse, json, os, re
+import argparse, json, os
 
 #A1
 def citeste_linii(cale):
@@ -19,9 +19,9 @@ def citeste_linii(cale):
     return rezultat
 
 
-cai = citeste_linii("suid.txt")
+# cai = citeste_linii("start/suid.txt")
 print("---A1---")
-print("linii SUID:", len(cai))
+# print("linii SUID:", len(cai))
 print()
 #A2
 def nume(cale):
@@ -39,10 +39,10 @@ def nume(cale):
 
     return rezultat.append([-1])
 
-cai = citeste_linii("suid.txt")
-nume_unice = {c.split("/")[-1] for c in cai}  # set comprehension
+# cai = citeste_linii("suid.txt")
+# nume_unice = {c.split("/")[-1] for c in cai}  # set comprehension
 print("---A2---")
-print("SUID distincte:", len(nume_unice))
+# print("SUID distincte:", len(nume_unice))
 print()
 #A3
 GTFO = {"find", "vim.basic", "vim", "nmap", "cp", "bash",
@@ -65,10 +65,10 @@ def suid_constatari(cale):
     return suid_dict_list
 
 print("---A3---")
-suid = suid_constatari("start/suid.txt")
-mari = [c for c in suid if c["risc"] == "mare"]
-print(len(suid), "SUID,", len(mari), "cu risc mare")
-print(sorted(c["nume"] for c in mari))
+# suid = suid_constatari("start/suid.txt")
+# mari = [c for c in suid if c["risc"] == "mare"]
+# print(len(suid), "SUID,", len(mari), "cu risc mare")
+# print(sorted(c["nume"] for c in mari))
 print()
 
 #A4
@@ -111,4 +111,32 @@ def enumereaza(d):
         "sudo": sudo_constatari(os.path.join(d, "sudo.txt")),
         "cron": cron_constatari(os.path.join(d, "crontab.txt")),
     }
-print(enumereaza("start"))
+# print(enumereaza("start"))
+
+print("---A5---")
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("capturi")
+    p.add_argument("--json", action="store_true")
+    a = p.parse_args()
+    raport = enumereaza(a.capturi)
+    if a.json:
+        print(json.dumps(raport, indent=2, ensure_ascii=False))
+        return
+    user_list = set()
+    for categorie, lista in raport.items():
+        mari = [c for c in lista if c.get("risc") == "mare"]
+        print(f"{categorie}: {len(lista)} gasite, {len(mari)} cu risc mare")
+        if categorie == "sudo" or categorie == "cron":
+            for l in lista:
+                user_list.add(l["user"])
+    # TODO: utilizatorii implicati = multimea userilor din sudo REUNITA cu cei din cron
+    print(f"Utilizatori implicati: {user_list}")
+    with open("enum.json", "w", encoding="utf-8") as f:
+        json.dump(raport, f, indent=2, ensure_ascii=False)
+    print("Raport salvat in enum.json")
+
+
+if __name__ == "__main__":
+    main()
