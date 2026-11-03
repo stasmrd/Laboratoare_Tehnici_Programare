@@ -19,21 +19,22 @@ Unele laboratare au fost realizate in alte repositories, link-urile carora le vo
 Scopul acestui repo este de a urmări progresul de-a lungul semestrului, de a exersa conceptele învățate și de a avea un istoric curat al codului scris.
 
 ## 🔗 Link-ul catre repository 
-Laba5 - [Python: funcții, metode și importuri pe web](https://github.com/stasmrd/Labs/tree/e2dc07992f1302f9b8619f76b99bf9f4e80d0007/LAB4_web_lab)
+Lab5 - [Python: funcții, metode și importuri pe web](https://github.com/stasmrd/Labs/tree/e2dc07992f1302f9b8619f76b99bf9f4e80d0007/LAB4_web_lab)
 ## 📂 Structura Repository-ului
 
 Codul este organizat pe foldere, în funcție de numărul laboratorului:
 
 ```text
-📦 laboratoare-[materie]
- ┣ 📂 LAB1 - [Introducere, setup mediu]
- ┣ 📂 LAB2 - [Tema laboratorului 2]
- ┣ 📂 LAB3 - [Tema laboratorului 3]
- ┣ 📂 LAB4 - [Tema laboratorului 4]
+📦 laboratoare-[Tehnici de programare]
+ ┣ 📂 LAB1 - [pwn.college: Welcome Dojo]
+ ┣ 📂 LAB2 - [Codedex: Hello world! & Variables]
+ ┣ 📂 LAB3 - [pwn.college: LINUX LUMINARIUM]
+ ┣ 📂 LAB4 - [learnpython.org: Hello World - Partial functions]
  ┣ 📂 LAB5 - [Python: funcții, metode și importuri pe web]
  ┣ 📂 LAB6 - [Tema laboratorului 6]
  ┣ 📂 LAB7 - [Tema laboratorului 7]
- ┣ 📂 LAB8 - [Tema laboratorului 8]
- ┣ 📂 LAB9 - [Tema laboratorului 9]
+ ┣ 📂 LAB8 - [github: GitHub, pas cu pas]
+ ┣ 📂 LAB9 - [Python: Colecții: liste, tupluri, mulțimi, dicționare]
+ ┣ 📂 LAB10 - [Python: Funcții și excepții]
  ┣ 📜 .gitignore
  ┗ 📜 README.md
