@@ -30,4 +30,3 @@ from arsenal.privesc.my_enum import nume, GTFO
 risc = {nume(c): ("mare" if nume(c) in GTFO else "normal") for c in noi}
 periculoase = [c for c in sorted(noi) if nume(c) in GTFO]
 print("periculoase NOI:", periculoase)
-
