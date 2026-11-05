@@ -26,20 +26,11 @@ print()
 #A2
 def nume(cale):
     # TODO: intoarce ce e dupa ultimul "/"  (vezi rsplit)
-    with open(cale, encoding="utf-8") as f:
-        linii = f.readlines()
-
-    rezultat = []
-    for linie in linii:
-        linie = linie.strip()
-        if not linie:
-            continue
-        if linie.startswith("/"):
-            continue
-
-    return rezultat.append([-1])
+    rezultat = cale.split("/")
+    return rezultat[-1]
 
 cai = citeste_linii("suid.txt")
+nume_unice = {nume(c) for c in cai}
 # nume_unice = {c.split("/")[-1] for c in cai}  # set comprehension
 print("---A2---")
 # print("SUID distincte:", len(nume_unice))
