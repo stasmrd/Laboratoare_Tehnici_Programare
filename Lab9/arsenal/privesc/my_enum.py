@@ -1,6 +1,8 @@
 # | Laborator_9 | SI-261 | Mardari Stanislav |
 
 import argparse, json, os
+from tkinter.filedialog import Open
+
 
 #A1
 def citeste_linii(cale):
@@ -19,7 +21,7 @@ def citeste_linii(cale):
     return rezultat
 
 
-# cai = citeste_linii("start/suid.txt")
+cai = citeste_linii("start/suid.txt")
 print("---A1---")
 # print("linii SUID:", len(cai))
 print()
@@ -39,7 +41,7 @@ def nume(cale):
 
     return rezultat.append([-1])
 
-# cai = citeste_linii("suid.txt")
+cai = citeste_linii("suid.txt")
 # nume_unice = {c.split("/")[-1] for c in cai}  # set comprehension
 print("---A2---")
 # print("SUID distincte:", len(nume_unice))
@@ -114,29 +116,44 @@ def enumereaza(d):
 # print(enumereaza("start"))
 
 print("---A5---")
+#
+# def main():
+#     p = argparse.ArgumentParser()
+#     p.add_argument("capturi")
+#     p.add_argument("--json", action="store_true")
+#     a = p.parse_args()
+#     raport = enumereaza(a.capturi)
+#     if a.json:
+#         print(json.dumps(raport, indent=2, ensure_ascii=False))
+#         return
+#     user_list = set()
+#     for categorie, lista in raport.items():
+#         mari = [c for c in lista if c.get("risc") == "mare"]
+#         print(f"{categorie}: {len(lista)} gasite, {len(mari)} cu risc mare")
+#         if categorie == "sudo" or categorie == "cron":
+#             for l in lista:
+#                 user_list.add(l["user"])
+#     # TODO: utilizatorii implicati = multimea userilor din sudo REUNITA cu cei din cron
+#     print(f"Utilizatori implicati: {user_list}")
+#     with open("enum.json", "w", encoding="utf-8") as f:
+#         json.dump(raport, f, indent=2, ensure_ascii=False)
+#     print("Raport salvat in enum.json")
+#
+#
+# if __name__ == "__main__":
+#     main()
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("capturi")
-    p.add_argument("--json", action="store_true")
-    a = p.parse_args()
-    raport = enumereaza(a.capturi)
-    if a.json:
-        print(json.dumps(raport, indent=2, ensure_ascii=False))
-        return
-    user_list = set()
-    for categorie, lista in raport.items():
-        mari = [c for c in lista if c.get("risc") == "mare"]
-        print(f"{categorie}: {len(lista)} gasite, {len(mari)} cu risc mare")
-        if categorie == "sudo" or categorie == "cron":
-            for l in lista:
-                user_list.add(l["user"])
-    # TODO: utilizatorii implicati = multimea userilor din sudo REUNITA cu cei din cron
-    print(f"Utilizatori implicati: {user_list}")
-    with open("enum.json", "w", encoding="utf-8") as f:
-        json.dump(raport, f, indent=2, ensure_ascii=False)
-    print("Raport salvat in enum.json")
-
-
-if __name__ == "__main__":
-    main()
+#B1
+# def cai(fisier):
+#     # TODO: intoarce MULTIMEA cailor din fisier (foloseste citeste_linii din enum)
+#     cai_dict = []
+#     with open(fisier, 'r') as f:
+#         cai_dict.append(citeste_linii(f))
+#         baza = cai("start/baza_suid.txt")
+#         acum = cai("start/suid.txt")
+#         print("baza:", len(baza), " acum:", len(acum))
+#         return cai_dict
+#         # print("baza:", len(baza), " acum:", len(acum))
+#
+#
+# print(cai("suid.txt"))
