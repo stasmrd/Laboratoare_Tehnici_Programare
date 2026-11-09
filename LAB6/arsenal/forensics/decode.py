@@ -9,7 +9,7 @@ print(b, b[0])          # b"Salut" 83
 bhex = b.hex()
 bythex = bytes.fromhex(bhex)
 print(bhex, bythex)
-print()
+print("----------------------")
 
 #A2
 def ghici_strat(s):
@@ -29,6 +29,7 @@ def ghici_strat(s):
 
 print(ghici_strat("%2Fetc"))   # url
 print(ghici_strat("48656c6c6f"))  # hex
+print("----------------------")
 
 #A3
 from urllib.parse import unquote
@@ -51,3 +52,22 @@ def desfa(s):
     return strat, rezultat_bytes
 
 #A4
+def citibil(b):
+    # TODO: True daca toti octetii sunt 32..126
+    return all(32 <= c < 127 for c in b)
+
+
+val = "NTM1OTU3NTk="
+for _ in range(8):
+    strat, b = desfa(val)
+    # TODO: daca citibil(b): opreste si tipareste
+    #       altfel val = b.decode(); continua
+    if b is None:
+        break  # nu mai stim sa decodam, ne oprim
+    if not citibil(b):
+        break  # a iesit gunoi, ramanem cu val-ul de dinainte
+    val = b.decode()  # stratul e bun, il pastram
+    print(f"{strat} = {val}")
+print("----------------------")
+
+#A5
