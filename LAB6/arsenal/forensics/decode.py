@@ -1,5 +1,5 @@
 #A1
-import re
+import re, base64
 
 s = "Salut"
 b = s.encode()          # bytes
@@ -9,6 +9,7 @@ print(b, b[0])          # b"Salut" 83
 bhex = b.hex()
 bythex = bytes.fromhex(bhex)
 print(bhex, bythex)
+print()
 
 #A2
 def ghici_strat(s):
@@ -28,6 +29,25 @@ def ghici_strat(s):
 
 print(ghici_strat("%2Fetc"))   # url
 print(ghici_strat("48656c6c6f"))  # hex
-print(ghici_strat("U2FsdXQgbHVtZQ=="))
 
+#A3
+from urllib.parse import unquote
+# TODO: pentru fiecare strat, decodeaza
+#   base64 -> base64.b64decode(s)
+#   hex    -> bytes.fromhex(s)
+#   url    -> unquote(s).encode()
+# intoarce (strat, rezultat_bytes)
 
+def desfa(s):
+    strat = ghici_strat(s)
+    rezultat_bytes = None
+    if strat == "base64":
+        rezultat_bytes = base64.b64decode(s)
+    elif strat == "hex":
+        rezultat_bytes = bytes.fromhex(s)
+    elif strat == "url":
+        rezultat_bytes = unquote(s).encode()
+
+    return strat, rezultat_bytes
+
+#A4
