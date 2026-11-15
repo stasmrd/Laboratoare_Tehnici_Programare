@@ -1,4 +1,5 @@
 import re
+from collections import Counter
 
 TIPAR = re.compile(r"Failed password for (?:invalid user )?(\S+) from (\S+) port")
 
@@ -38,3 +39,13 @@ esecuri = citeste_esecuri("start/auth.log") # Din cauza ca parse_auth se afla in
 print("esecuri:", len(esecuri))
 
 
+print('\n---A3---')
+def pe_ip(esecuri):
+    # TODO: intoarce un Counter al adreselor din esecuri
+    #       (Counter(e["ip"] for e in esecuri))
+    return Counter(e["ip"] for e in esecuri)
+
+
+counts = pe_ip(esecuri)
+for ip, n in counts.most_common():
+    print(f"  {ip}: {n}")
