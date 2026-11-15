@@ -30,14 +30,20 @@ print(search_url({"q": "test"}))
 def fetch_with_agent(agent):
     """GET pe /headers cu User-Agent=agent; returnează User-Agent-ul văzut de
 server."""
-    pass
+    r = requests.get(BASE + "/headers", headers={"User-Agent": agent})
+    return r.json()["headers"]["User-Agent"]
 
 
 def default_agent():
     """Returnează User-Agent-ul trimis de requests când nu setezi nimic."""
-    pass
-#TODO: Partea 3: trimiterea datelor
+    r = requests.get(BASE + "/headers")
+    return r.json()["headers"]["User-Agent"]
 
+print()
+print(fetch_with_agent("Test"))
+print(default_agent())
+
+#TODO: Partea 3: trimiterea datelor
 
 def post_json(data):
     """POST cu datele ca JSON pe /post; returnează JSON-ul primit de
