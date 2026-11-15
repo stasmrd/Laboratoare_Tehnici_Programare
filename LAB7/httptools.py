@@ -151,11 +151,43 @@ print("No session demo: ", no_session_demo("user", "stas"))
 #TODO:  Partea 7: raportul final
 def report(path):
     """Returnează un dicționar care descrie pagina de la BASE + path."""
-    pass
+    try:
+        r = requests.get(BASE + path, timeout=3)
+        rezultat = {
+        "status": r.status_code,
+        "final_url": r.url,
+        "redirects": len(r.history),
+        "seconds": round(r.elapsed.total_seconds(), 2),
+        "content_type": r.headers.get("Content-Type")
+        }
+        return rezultat
 
+    except requests.RequestException as e:
+        return {
+            "status": None,
+            "error": "Cerere esuata"  # Mesaj scurt
+        }
 
 def main():
-    pass
+    rezultate = []
+    for path in PATHS:
+        raport_pagina = report(path)
+
+        raport_pagina["path"] = path
+        rezultate.append(raport_pagina)
+
+    print("\n---Part 7---")
+
+    pagini_ok = [r for r in rezultate if r["status"] == 200]
+    pagini_ok.sort(key=lambda x: x["seconds"], reverse=True)
+
+    for p in pagini_ok:
+        print(f"{p['path']} - {p['seconds']} secunde")
+
+    total_ok = len(pagini_ok)
+    total_erori = len(rezultate) - total_ok
+
+    print(f"\nReușite: {total_ok} | Eșuate: {total_erori}")
 
 
 #TODO:  Bonus: autentificare
