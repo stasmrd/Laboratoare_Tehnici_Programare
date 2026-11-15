@@ -128,17 +128,25 @@ print(final_url(3))
 print(first_hop(3))
 
 #TODO:  Partea 6: sesiuni și cookie-uri
+
 def cookie_demo(name, value):
     """Setează un cookie, apoi citește cookie-urile înapoi folosind O SINGURĂ
 sesiune."""
-    pass
-
+    s = requests.Session()
+    s.get(BASE + "/cookies/set", params={name: value})
+    r = s.get(BASE + "/cookies")
+    return r.json()["cookies"]
 
 def no_session_demo(name, value):
     """Fă același lucru cu apeluri simple requests.get; returnează cookie
 urile văzute de server."""
-    pass
+    requests.get(BASE + "/cookies/set", params={name: value})
+    r = requests.get(BASE + "/cookies")
+    return r.json()["cookies"]
 
+print("\n---Part 6---")
+print("Cookie demo: ", cookie_demo("user", "stas"))
+print("No session demo: ", no_session_demo("user", "stas"))
 
 #TODO:  Partea 7: raportul final
 def report(path):
