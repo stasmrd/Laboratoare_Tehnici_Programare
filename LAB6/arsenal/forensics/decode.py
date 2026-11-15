@@ -71,3 +71,10 @@ for _ in range(8):
 print("----------------------")
 
 #A5
+date = open("probe/xor.bin", "rb").read()
+for k in range(256):
+    clar = bytes(b ^ k for b in date)
+    # TODO: daca citibil(clar):
+    #       print("cheie:", k, clar.decode())
+    if citibil(clar):
+        print("cheie:", k, clar.decode())
