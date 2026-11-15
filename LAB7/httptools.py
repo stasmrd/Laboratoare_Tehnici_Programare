@@ -48,13 +48,21 @@ print(default_agent())
 def post_json(data):
     """POST cu datele ca JSON pe /post; returnează JSON-ul primit de
 server."""
-    pass
+    r = requests.post(BASE + "/post", json=data)
+    return r.json()["json"]
 
 
 def post_form(data):
     """POST cu datele ca formular pe /post; returnează formularul primit de
 server."""
-    pass
+    r = requests.post(BASE + "/post", data=data)
+    return r.json()["form"]
+
+data = {"nume": "Ana", "varsta": 20}
+print()
+print(post_json(data))
+print(post_form(data))
+
 #TODO: Partea 4: coduri de stare
 
 
