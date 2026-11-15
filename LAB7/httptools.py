@@ -14,7 +14,7 @@ server."""
     return r.json()["args"]
 
 
-print(search(BASE))
+
 
 def search_url(params):
     """Returnează adresa completă construită de requests, cu tot cu
@@ -23,6 +23,8 @@ def search_url(params):
     adresa = cerere.prepare()
     return adresa.url
 
+print("---Part 1---")
+print(search(BASE))
 print()
 print(search_url({"q": "test"}))
 
@@ -39,7 +41,7 @@ def default_agent():
     r = requests.get(BASE + "/headers")
     return r.json()["headers"]["User-Agent"]
 
-print()
+print("\n---Part 2---")
 print(fetch_with_agent("Test"))
 print(default_agent())
 
@@ -59,42 +61,71 @@ server."""
     return r.json()["form"]
 
 data = {"nume": "Ana", "varsta": 20}
-print()
+print("\n---Part 3---")
 print(post_json(data))
 print(post_form(data))
 
 #TODO: Partea 4: coduri de stare
 
-
 def describe_status(code):
     """GET pe /status/<code>; returnează 'succes', 'eroare client' sau
 'eroare server'."""
-    pass
+    r = requests.get(BASE + f"/status/{code}")
+    if 200 <= r.status_code < 300:
+        return "succes"
+    elif 400 <= r.status_code < 500:
+        return "eroare client"
+    elif 500 <= r.status_code < 600:
+        return "eroare server"
+    else:
+        return "necunoscut"
 
 
 def is_ok(code):
     """GET pe /status/<code>; returnează True dacă cererea a reușit, altfel
 False."""
-    pass
+    r = requests.get(BASE + f"/status/{code}")
+    try:
+        r.raise_for_status()
+        return True
+    except requests.HTTPError:
+        return False
+
+
+print("\n---Part 4---")
+print(describe_status(200))
+print(describe_status(404))
+print(describe_status(500))
+print()
+print(is_ok(200))
+print(is_ok(404))
+print(is_ok(500))
 
 #TODO:  Partea 5: redirecționări
 
 def count_redirects(n):
     """GET pe /redirect/<n>; returnează câte redirecționări au fost
     urmate."""
-    pass
+    r = requests.get(BASE + f"/redirect/{n}")
+    return len(r.history)
 
 
 def final_url(n):
     """GET pe /redirect/<n>; returnează adresa la care ai ajuns."""
-    pass
+    r = requests.get(BASE + f"/redirect/{n}")
+    return r.url
 
 
 def first_hop(n):
     """GET pe /redirect/<n> FĂRĂ a urma redirecționarea; returnează antetul
 Location."""
-    pass
+    r = requests.get(BASE + f"/redirect/{n}", allow_redirects=False)
+    return r.headers["Location"]
 
+print("\n---Part 5---")
+print( count_redirects(3))
+print(final_url(3))
+print(first_hop(3))
 
 #TODO:  Partea 6: sesiuni și cookie-uri
 def cookie_demo(name, value):
