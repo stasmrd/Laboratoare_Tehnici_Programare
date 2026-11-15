@@ -16,4 +16,25 @@ def esec(linie):
 print(esec("... Failed password for root from 203.0.113.9 port 51230 ssh2"))
 print(esec("<linie stricata fara structura>"))
 
+print('\n---A2---')
+def citeste_esecuri(cale):
+    esecuri = []
+    try:
+        f = open(cale, encoding="utf-8")
+    except FileNotFoundError:
+        print("nu gasesc", cale)
+        return esecuri
+    with f:
+        for linie in f:
+            r = esec(linie)
+            # TODO: daca r nu e None, adauga {"user": r[0], "ip": r[1]}
+            if r is not None:
+                esecuri.append({"user" : r[0], "ip" : r[1]})
+    return esecuri
+
+
+esecuri = citeste_esecuri("start/auth.log") # Din cauza ca parse_auth se afla in fisierul aparare,
+                                             # am introdus relative paths
+print("esecuri:", len(esecuri))
+
 
