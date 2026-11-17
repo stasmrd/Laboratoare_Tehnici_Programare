@@ -30,3 +30,7 @@ Am identificat blocul GPS (tag-ul 34853) și am extras coordonatele: emisfera N 
 
 Latitudine: **47.0166**\
 Longitudine: **28.8575**
+
+## B4. File carving: extragerea arhivei ascunse
+Am folosit tehnica de file carving căutând semnătura arhivei ZIP (`PK\x03\x04`) direct în octeții imaginii `ascuns.png`. Semnătura a fost găsită la octetul **782**. Am extras tot conținutul de la acea poziție până la finalul fișierului și l-am salvat ca `gasit.zip`. La dezarhivare, am obținut fișierul `secret.txt` care conținea mesajul **FLAG{ascuns_prin_carving}**.
+

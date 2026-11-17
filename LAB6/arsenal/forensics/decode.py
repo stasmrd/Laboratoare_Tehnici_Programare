@@ -5,6 +5,7 @@ import hashlib
 import argparse, json
 from PIL import Image
 from PIL.ExifTags import TAGS
+import zipfile
 
 s = "Salut"
 b = s.encode()          # bytes
@@ -162,3 +163,22 @@ for id, val in exif.items():
 #       latitudinea si longitudinea
     if id == 34853:
         print("GPS GASIT:", val)
+print("----------------------")
+
+#B4
+date = open("probe/ascuns.png", "rb").read()
+i = date.find(b"PK\x03\x04")
+# TODO: daca i != -1:
+#   open("gasit.zip","wb").write(date[i:])
+#   print("arhiva extrasa de la octetul", i)
+# apoi dezarhiveaza si vezi ce era inauntru
+
+if i != -1:
+    open("gasit.zip", "wb").write(date[i:])
+    print("arhiva extrasa de la octetul", i)
+
+
+with zipfile.ZipFile("gasit.zip", "r") as z:
+    z.extractall("probe")
+    print("Fisiere extrase:", z.namelist())
+print("----------------------")
