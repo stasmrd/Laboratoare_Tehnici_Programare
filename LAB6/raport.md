@@ -36,3 +36,6 @@ Am folosit tehnica de file carving căutând semnătura arhivei ZIP (`PK\x03\x04
 
 ## B5. Ascunderea unui mesaj prin LSB
 Am ascuns mesajul "FLAG{ascuns_in_pixeli}" în poza foto.jpg. Am transformat textul în biți (0 și 1) și i-am pus în ultimul bit al fiecărei culori (R, G, B) din fiecare pixel. Am salvat rezultatul ca stego.png ca să nu se piardă datele la compresie.
+
+## B6. Dezvăluirea mesajului
+Am aplicat procesul invers de la B5. Am citit poza `stego.png` și am extras ultimul bit al fiecărei culori (R, G, B) din fiecare pixel. Am grupat biții câte 8, i-am transformat în caractere și m-am oprit când am dat de octetul 0 (null). Mesajul recuperat cu succes a fost **FLAG{ascuns_in_pixeli}**.
