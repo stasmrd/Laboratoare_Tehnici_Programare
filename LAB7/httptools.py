@@ -165,7 +165,7 @@ def report(path):
     except requests.RequestException as e:
         return {
             "status": None,
-            "error": "Cerere esuata"  # Mesaj scurt
+            "error": "Cerere esuata"
         }
 
 def main():

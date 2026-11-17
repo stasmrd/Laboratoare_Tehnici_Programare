@@ -1,5 +1,7 @@
 #A1
 import re, base64
+import hashlib
+
 
 s = "Salut"
 b = s.encode()          # bytes
@@ -73,8 +75,19 @@ print("----------------------")
 #A5
 date = open("probe/xor.bin", "rb").read()
 for k in range(256):
-    clar = bytes(b ^ k for b in date)
+    clar = bytes(byte ^ k for byte in date)
     # TODO: daca citibil(clar):
     #       print("cheie:", k, clar.decode())
     if citibil(clar):
         print("cheie:", k, clar.decode())
+
+#A6
+tinta = open("probe/hashuri.txt").readline().strip()
+print(len(tinta))   # 32 md5 / 40 sha1 / 64 sha256
+for cuv in open("probe/wordlist.txt", encoding="latin1"):
+    cuv = cuv.strip()
+    # TODO: daca hashlib.md5(cuv.encode()).hexdigest()
+    #       == tinta: print("gasit:", cuv); break
+    if hashlib.md5(cuv.encode()).hexdigest() == tinta:
+        print("gasit: ", cuv)
+        break
