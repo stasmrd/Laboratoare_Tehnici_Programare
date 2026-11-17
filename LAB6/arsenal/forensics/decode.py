@@ -182,3 +182,34 @@ with zipfile.ZipFile("gasit.zip", "r") as z:
     z.extractall("probe")
     print("Fisiere extrase:", z.namelist())
 print("----------------------")
+
+#B5
+img = Image.open("probe/foto.jpg").convert("RGB")
+px = list(img.getdata())
+mesaj = b"FLAG{ascuns_in_pixeli}"
+biti = "".join(f"{x:08b}" for x in mesaj)
+# TODO: pentru fiecare bit, ia un canal si pune
+#   canal = (canal & ~1) | int(bit)
+# TODO: img.putdata(px_nou); img.save("stego.png")
+px_nou = []
+nr = 0
+
+for pixel in px:
+    r, g, b = pixel
+
+    if nr < len(biti):
+        r = (r & ~1) | int(biti[nr])
+        nr = nr + 1
+    if nr < len(biti):
+        g = (g & ~1) | int(biti[nr])
+        nr = nr + 1
+    if nr < len(biti):
+        b = (b & ~1) | int(biti[nr])
+        nr = nr + 1
+
+    px_nou.append((r, g, b))
+
+img.putdata(px_nou)
+img.save("stego.png")
+print("poza salvata")
+print("----------------------")
