@@ -34,3 +34,5 @@ Longitudine: **28.8575**
 ## B4. File carving: extragerea arhivei ascunse
 Am folosit tehnica de file carving căutând semnătura arhivei ZIP (`PK\x03\x04`) direct în octeții imaginii `ascuns.png`. Semnătura a fost găsită la octetul **782**. Am extras tot conținutul de la acea poziție până la finalul fișierului și l-am salvat ca `gasit.zip`. La dezarhivare, am obținut fișierul `secret.txt` care conținea mesajul **FLAG{ascuns_prin_carving}**.
 
+## B5. Ascunderea unui mesaj prin LSB
+Am ascuns mesajul "FLAG{ascuns_in_pixeli}" în poza foto.jpg. Am transformat textul în biți (0 și 1) și i-am pus în ultimul bit al fiecărei culori (R, G, B) din fiecare pixel. Am salvat rezultatul ca stego.png ca să nu se piardă datele la compresie.
