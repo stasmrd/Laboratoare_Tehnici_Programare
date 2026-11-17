@@ -140,3 +140,12 @@ def tip_real(cale):
     return cap.hex()
 print(tip_real("probe/foto.jpg"))
 print("----------------------")
+
+#B2
+date = open("probe/ascuns.png", "rb").read()
+# TODO: for m in re.findall(rb"[ -~]{4,}", date):
+#           print(m.decode())
+for m in re.findall(rb"[ -~]{4,}", date):
+    print(m.decode())
+# cauta un indiciu: o cale, un mesaj, un nume de fisier
+print("----------------------")
