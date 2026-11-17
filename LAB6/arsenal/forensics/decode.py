@@ -1,7 +1,10 @@
 #A1
+# TODO: IMPORTS
 import re, base64
 import hashlib
 import argparse, json
+from PIL import Image
+from PIL.ExifTags import TAGS
 
 s = "Salut"
 b = s.encode()          # bytes
@@ -149,3 +152,13 @@ for m in re.findall(rb"[ -~]{4,}", date):
     print(m.decode())
 # cauta un indiciu: o cale, un mesaj, un nume de fisier
 print("----------------------")
+
+#B3
+
+exif = Image.open("probe/foto.jpg")._getexif() or {}
+for id, val in exif.items():
+    print(TAGS.get(id, id), "=", val)
+# TODO: ia blocul GPS (tag 34853) si tipareste
+#       latitudinea si longitudinea
+    if id == 34853:
+        print("GPS GASIT:", val)

@@ -14,3 +14,19 @@ Am comparat hash-ul MD5 cu fiecare cuvânt din wordlist. Parola găsită a fost:
 ## 4. fisa.json
 Am folosit comanda:
 `python arsenal/forensics/decode.py "737461736d7264"`
+
+## B1. Magic bytes
+Am scris o funcție care citește primii 8 octeți ai unui fișier (modul "rb") și compară începutul acestuia cu semnăturile standard. 
+Fișierul `foto.jpg` a fost identificat corect ca fiind de tip **jpeg**, deoarece începe cu octeții `b"\xff\xd8"`.
+
+## B2. Strings
+Folosind expresia regulată `rb"[ -~]{4,}"`, am extras secvențele de text imprimabil din fișierul `ascuns.png`. 
+Printre datele tehnice ale imaginii (IHDR, IDAT, IEND), am descoperit la finalul acesteia o arhivă ZIP lipită (marcată prin secvența `PK`) care conținea fișierul `secret.txt`.
+Mesajul ascuns descoperit este: **FLAG{ascuns_prin_carving}**.
+
+## B3. Metadate EXIF și GPS
+Am extras metadatele din `foto.jpg` folosind biblioteca Pillow. Fișierul conține metadate EXIF, dezvăluind că poza a fost făcută cu un dispozitiv **Apple iPhone 13** pe data de **14.09.2026**. 
+Am identificat blocul GPS (tag-ul 34853) și am extras coordonatele: emisfera N pentru latitudine și E pentru longitudine. După convertirea din (Grade, Minute, Secunde) în grade zecimale, coordonatele indică poziția:
+
+Latitudine: **47.0166**\
+Longitudine: **28.8575**
