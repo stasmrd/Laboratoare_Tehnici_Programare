@@ -122,3 +122,20 @@ with open("arsenal/forensics/fisa.json", "w") as f:
 
 print("Fisier salvat")
 print("----------------------")
+
+#B1
+def tip_real(cale):
+    cap = open(cale, "rb").read(8)
+    # TODO: daca cap incepe cu b"%PDF" -> "pdf"
+    #       b"\x89PNG" -> "png" ; b"\xff\xd8" -> "jpeg"
+    #       b"PK\x03\x04" -> "zip/docx"
+    if cap.startswith(b"%PDF"):
+        return "pdf"
+    if cap.startswith(b"\x89PNG"):
+        return "png"
+    if cap.startswith(b"\xff\xd8"):
+        return "jpeg"
+    if cap.startswith(b"PK\x03\x04"):
+        return "zip/docx"
+    return cap.hex()
+print(tip_real("probe/foto.jpg"))
