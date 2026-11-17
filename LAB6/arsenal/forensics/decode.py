@@ -213,3 +213,22 @@ img.putdata(px_nou)
 img.save("stego.png")
 print("poza salvata")
 print("----------------------")
+
+#B6
+# L-am adaugat sub forma de comentariu pentru ca outputul este foarte mare.
+# px = list(Image.open("stego.png").convert("RGB").getdata())
+# biti = ""
+#
+# for (r, g, b) in px:
+#     biti += str(r & 1)
+#     biti += str(g & 1)
+#     biti += str(b & 1)
+#
+# text = ""
+# for i in range(0, len(biti), 8):
+#     octet = biti[i:i+8]
+#     if octet == "00000000":
+#         break
+#     text += chr(int(octet, 2))
+#
+# print(text)
