@@ -43,3 +43,14 @@ class Eveniment:
 e = Eveniment(4625, "normal", "google.com", "stas", "loh")
 print(e.e_suspect())
 print(e.nivel)
+
+#A4
+def procese_din_json(cale):
+    with open(cale, encoding="utf-8") as f:
+        # TODO: intoarce [Proces(**d) for d in json.load(f)]
+            return [Proces(**d) for d in json.load(f)]
+
+
+procese = procese_din_json("start/procese.json") # arsenal/windows/
+print("procese:", len(procese))
+print("suspecte:", sum(1 for p in procese if p.e_suspect()))
