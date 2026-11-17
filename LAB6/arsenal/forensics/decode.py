@@ -1,7 +1,7 @@
 #A1
 import re, base64
 import hashlib
-
+import argparse, json
 
 s = "Salut"
 b = s.encode()          # bytes
@@ -78,8 +78,9 @@ for k in range(256):
     clar = bytes(byte ^ k for byte in date)
     # TODO: daca citibil(clar):
     #       print("cheie:", k, clar.decode())
-    if citibil(clar):
+    if citibil(clar) and "FLAG" in clar.decode():
         print("cheie:", k, clar.decode())
+print("----------------------")
 
 #A6
 tinta = open("probe/hashuri.txt").readline().strip()
@@ -91,3 +92,33 @@ for cuv in open("probe/wordlist.txt", encoding="latin1"):
     if hashlib.md5(cuv.encode()).hexdigest() == tinta:
         print("gasit: ", cuv)
         break
+print("----------------------")
+
+#A7
+
+p = argparse.ArgumentParser()
+p.add_argument("intrare")          # sir sau cale
+p.add_argument("--fisier", action="store_true")
+a = p.parse_args()
+# TODO: daca a.fisier, citeste octetii din cale;
+#       altfel trateaza intrarea ca sir
+# TODO: salveaza {strat, rezultat} in
+#       arsenal/forensics/fisa.json
+if a.fisier:
+    with open(a.intrare, "r") as f:
+        s = f.read().strip()
+else:
+    s = a.intrare
+
+tip, rez = desfa(s)
+
+if rez:
+    txt = rez.decode('utf-8', errors='ignore')
+else:
+    txt = ""
+
+with open("arsenal/forensics/fisa.json", "w") as f:
+    json.dump({"strat": tip, "rezultat": txt}, f, indent=4)
+
+print("Fisier salvat")
+print("----------------------")
