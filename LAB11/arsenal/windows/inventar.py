@@ -25,3 +25,21 @@ print(p)
 
 #A2
 print(p.e_suspect())  # True (update.exe din Temp)
+
+#A3
+SUSPECTE_ID = {4625, 1102, 7045}
+
+@dataclass
+class Eveniment:
+    id: int; nivel: str; sursa: str; cont: str; mesaj: str
+    def e_suspect(self):
+        # TODO: True daca self.id in SUSPECTE_ID SAU self.nivel == "critical"
+        if self.id in SUSPECTE_ID:
+            return True
+        else:
+            self.nivel = "critical"
+            return False
+
+e = Eveniment(4625, "normal", "google.com", "stas", "loh")
+print(e.e_suspect())
+print(e.nivel)
