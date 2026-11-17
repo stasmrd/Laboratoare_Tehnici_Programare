@@ -139,3 +139,4 @@ def tip_real(cale):
         return "zip/docx"
     return cap.hex()
 print(tip_real("probe/foto.jpg"))
+print("----------------------")
