@@ -27,6 +27,8 @@ Codul este organizat pe foldere, în funcție de numărul laboratorului:
 ```text
 📦 laboratoare-[Tehnici de programare]
  ┣ 📂 LAB1 - [pwn.college: Welcome Dojo]
+ ┣ 📂 LAB10 - [Python: Funcții și excepții]
+ ┣ 📂 LAB11 - [Python: Obiecte și clase]
  ┣ 📂 LAB2 - [Codedex: Hello world! & Variables]
  ┣ 📂 LAB3 - [pwn.college: LINUX LUMINARIUM]
  ┣ 📂 LAB4 - [learnpython.org: Hello World - Partial functions]
@@ -35,6 +37,5 @@ Codul este organizat pe foldere, în funcție de numărul laboratorului:
  ┣ 📂 LAB7 - [Python: Exercițiu de pregătire: Trusa de unelte HTTP]
  ┣ 📂 LAB8 - [github: GitHub, pas cu pas]
  ┣ 📂 LAB9 - [Python: Colecții: liste, tupluri, mulțimi, dicționare]
- ┣ 📂 LAB10 - [Python: Funcții și excepții]
  ┣ 📜 .gitignore
- ┗ 📜 README.md
+ ┗ 📜 README.md !
