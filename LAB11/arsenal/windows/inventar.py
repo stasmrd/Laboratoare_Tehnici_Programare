@@ -20,10 +20,12 @@ class Proces:
 
 
 p = Proces(3120, "update.exe", "ana", r"C:\Users\ana\AppData\Local\Temp\update.exe")
+print('------')
 print(p.pid, p.nume)
 print(p)
 
 #A2
+print('------')
 print(p.e_suspect())  # True (update.exe din Temp)
 
 #A3
@@ -40,7 +42,8 @@ class Eveniment:
             self.nivel = "critical"
             return False
 
-e = Eveniment(4625, "normal", "google.com", "stas", "loh")
+e = Eveniment(4625, "normal", "google.com", "stas", "mrd")
+print('------')
 print(e.e_suspect())
 print(e.nivel)
 
@@ -52,5 +55,25 @@ def procese_din_json(cale):
 
 
 procese = procese_din_json("start/procese.json") # arsenal/windows/
+print('------')
 print("procese:", len(procese))
 print("suspecte:", sum(1 for p in procese if p.e_suspect()))
+
+#B1
+@dataclass
+class Inventar:
+    procese: list
+
+    @classmethod
+    def din_json(cls, cale):
+        with open(cale, encoding="utf-8") as f:
+            # TODO: return cls([Proces(**d) for d in json.load(f)])
+                return cls([Proces(**d) for d in json.load(f)])
+
+    def __len__(self):
+        return len(self.procese)
+
+
+inv = Inventar.din_json("start/procese.json") # arsenal/windows/
+print('------')
+print("procese:", len(inv))
