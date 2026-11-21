@@ -68,12 +68,28 @@ class Inventar:
     def din_json(cls, cale):
         with open(cale, encoding="utf-8") as f:
             # TODO: return cls([Proces(**d) for d in json.load(f)])
-                return cls([Proces(**d) for d in json.load(f)])
+            return cls([Proces(**d) for d in json.load(f)])
 
     def __len__(self):
         return len(self.procese)
 
+    def suspecte(self):
+        # TODO: lista proceselor cu p.e_suspect()
+        return [p for p in self.procese if p.e_suspect()]
+
+    def pe_user(self):
+        # TODO: dict user -> lista de nume (foloseste setdefault)
+        rezultat = {}
+        for p in self.procese:
+            rezultat.setdefault(p.user, []).append(p.nume)
+        return rezultat
 
 inv = Inventar.din_json("start/procese.json") # arsenal/windows/
 print('------')
 print("procese:", len(inv))
+
+#B2
+print('------')
+for p in inv.suspecte():
+    print(f"  [{p.pid}] {p.nume}  {p.cale}")
+print(inv.pe_user())
