@@ -17,16 +17,17 @@ class Proces:
         for cale in CAI_SUSPECTE:
             if cale in self.cale:
                 return True
+        return False
 
 
 p = Proces(3120, "update.exe", "ana", r"C:\Users\ana\AppData\Local\Temp\update.exe")
-print('------')
-print(p.pid, p.nume)
-print(p)
+# print('------')
+# print(p.pid, p.nume)
+# print(p)
 
 #A2
-print('------')
-print(p.e_suspect())  # True (update.exe din Temp)
+# print('------')
+# print(p.e_suspect())  # True (update.exe din Temp)
 
 #A3
 SUSPECTE_ID = {4625, 1102, 7045}
@@ -43,9 +44,9 @@ class Eveniment:
             return False
 
 e = Eveniment(4625, "normal", "google.com", "stas", "mrd")
-print('------')
-print(e.e_suspect())
-print(e.nivel)
+# print('------')
+# print(e.e_suspect())
+# print(e.nivel)
 
 #A4
 def procese_din_json(cale):
@@ -54,10 +55,15 @@ def procese_din_json(cale):
             return [Proces(**d) for d in json.load(f)]
 
 
-procese = procese_din_json("start/procese.json") # arsenal/windows/
-print('------')
-print("procese:", len(procese))
-print("suspecte:", sum(1 for p in procese if p.e_suspect()))
+def evenimente_din_json(cale):
+    with open(cale, encoding="utf-8") as f:
+        return [Eveniment(**d) for d in json.load(f)]
+
+
+#procese = procese_din_json("start/procese.json") # arsenal/windows/
+# print('------')
+# print("procese:", len(procese))
+# print("suspecte:", sum(1 for p in procese if p.e_suspect()))
 
 #B1
 @dataclass
@@ -84,12 +90,48 @@ class Inventar:
             rezultat.setdefault(p.user, []).append(p.nume)
         return rezultat
 
-inv = Inventar.din_json("start/procese.json") # arsenal/windows/
-print('------')
-print("procese:", len(inv))
+#inv = Inventar.din_json("start/procese.json") # arsenal/windows/
+# print('------')
+# print("procese:", len(inv))
 
 #B2
-print('------')
-for p in inv.suspecte():
-    print(f"  [{p.pid}] {p.nume}  {p.cale}")
-print(inv.pe_user())
+# print('------')
+# for p in inv.suspecte():
+#     print(f"  [{p.pid}] {p.nume}  {p.cale}")
+# print(inv.pe_user())
+
+#B3
+def main():
+    import argparse
+    p = argparse.ArgumentParser()
+    p.add_argument("capturi")
+    p.add_argument("--json", action="store_true")
+    a = p.parse_args()
+    inv = Inventar.din_json(a.capturi + "/procese.json")
+    ev = evenimente_din_json(a.capturi + "/evenimente.json")
+    alarma = [e for e in ev if e.e_suspect()]
+    # TODO: cu --json, json.dumps cu asdict pe suspecte si alarma;
+    #       fara, un rezumat citibil
+    raport = {
+        "procese_suspecte": [asdict(p) for p in inv.suspecte()],
+        "evenimente_alarma": [asdict(e) for e in alarma]
+    }
+    folder = a.capturi
+    if not folder.endswith("/"):
+        folder += "/"
+
+    if a.json:
+        with open(folder + "raport.json", "w", encoding="utf-8") as f:
+            json.dump(raport, f, indent=2, ensure_ascii=False)
+
+        # Afisam rezultatul in consola (conform cerintei din imagine)
+    print("Procese:", len(inv), "| suspecte:", len(inv.suspecte()))
+    for p in inv.suspecte():
+        print(f"  [{p.pid}] {p.nume} ({p.user})  {p.cale}")
+
+    print("Evenimente:", len(ev), "| alarma:", len(alarma))
+    for e in alarma:
+        print(f"  {e.id} [{e.nivel}] {e.cont}: {e.mesaj}")
+
+if __name__ == "__main__":
+    main()
