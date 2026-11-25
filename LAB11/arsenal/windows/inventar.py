@@ -60,7 +60,7 @@ def evenimente_din_json(cale):
         return [Eveniment(**d) for d in json.load(f)]
 
 
-#procese = procese_din_json("start/procese.json") # arsenal/windows/
+#procese = procese_din_json("arsenal/procese.json") # arsenal/windows/
 # print('------')
 # print("procese:", len(procese))
 # print("suspecte:", sum(1 for p in procese if p.e_suspect()))
@@ -90,7 +90,7 @@ class Inventar:
             rezultat.setdefault(p.user, []).append(p.nume)
         return rezultat
 
-#inv = Inventar.din_json("start/procese.json") # arsenal/windows/
+#inv = Inventar.din_json("arsenal/procese.json") # arsenal/windows/
 # print('------')
 # print("procese:", len(inv))
 
@@ -124,7 +124,6 @@ def main():
         with open(folder + "raport.json", "w", encoding="utf-8") as f:
             json.dump(raport, f, indent=2, ensure_ascii=False)
 
-        # Afisam rezultatul in consola (conform cerintei din imagine)
     print("Procese:", len(inv), "| suspecte:", len(inv.suspecte()))
     for p in inv.suspecte():
         print(f"  [{p.pid}] {p.nume} ({p.user})  {p.cale}")
