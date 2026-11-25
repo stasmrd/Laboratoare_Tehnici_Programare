@@ -29,6 +29,7 @@ Codul este organizat pe foldere, în funcție de numărul laboratorului:
  ┣ 📂 LAB1 - [pwn.college: Welcome Dojo]
  ┣ 📂 LAB10 - [Python: Funcții și excepții]
  ┣ 📂 LAB11 - [Python: Obiecte și clase]
+ ┣ 📂 LAB13 - [Python: With si Pytest]
  ┣ 📂 LAB2 - [Codedex: Hello world! & Variables]
  ┣ 📂 LAB3 - [pwn.college: LINUX LUMINARIUM]
  ┣ 📂 LAB4 - [learnpython.org: Hello World - Partial functions]
