@@ -18,6 +18,6 @@ să se închidă singure.
 
 ### Lucrarea B — reparăm unealta stricată
 
-- [ ] **B1** — rulăm suita din `reparare/` și citim eșecurile (`3 failed`)
+- [x] **B1** — rulăm suita din `reparare/` și citim eșecurile (`3 failed`)
 - [ ] **B2** — reparăm pe rând cele trei greșeli (o greșeală → o reparație → rulăm iar)
 - [ ] **B3** — verificare finală: `python -m pytest -q` → `3 passed`
