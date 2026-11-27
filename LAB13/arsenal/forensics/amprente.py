@@ -16,8 +16,8 @@ def tip(head):
     return "necunoscut"
 
 #A1
-print('------')
-print(tip(b"\x89PNG\r\n"), tip(b"%PDF-1.4"), tip(b"text"))
+# print('------')
+# print(tip(b"\x89PNG\r\n"), tip(b"%PDF-1.4"), tip(b"text"))
 
 
 def amprenta_fisier(cale):
@@ -27,11 +27,38 @@ def amprenta_fisier(cale):
     #   "tip": tip(date[:8]),
     #   "sha256": hashlib.sha256(date).hexdigest()[:16]}
     return {
-            f"'nume': '{os.path.basename(cale)}', "
-            f"'tip': '{tip(date[:8])}', "
-            f"'sha256': '{hashlib.sha256(date).hexdigest()[:16]}'"
+            'nume': os.path.basename(cale),
+            'tip': tip(date[:8]),
+            'sha256': hashlib.sha256(date).hexdigest()[:16]
             }
 
 #A2
-print('------')
-print(amprenta_fisier("probe/imagine.png"))
+# print('------')
+# print(amprenta_fisier("probe/imagine.png"))
+
+
+def scaneaza(folder):
+    rez = []
+    for nume in sorted(os.listdir(folder)):
+        cale = os.path.join(folder, nume)
+        if os.path.isfile(cale):
+            # TODO: adauga amprenta_fisier(cale) la rez
+            rez.append(amprenta_fisier(cale))
+    return rez
+
+# print(scaneaza("probe"))
+
+# TODO: main() cu argparse (un argument: folder) care tipareste
+#       fiecare fisa cu f"{nume:14} {tip:11} {sha256}"
+
+def main():
+    import argparse
+    p = argparse.ArgumentParser()
+    p.add_argument("folder")
+    args = p.parse_args()
+
+    for f in scaneaza(args.folder):
+        print(f"{f['nume']:14} {f['tip']:11} {f['sha256']}")
+
+if __name__ == "__main__":
+    main()
